@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>CardioCheck</title>
+  <meta name="description" content="Educational heart disease classification demo.">
+  <meta name="theme-color" content="#0B4F6C">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="icon" href="/static/icon-192.png">
+  <link rel="apple-touch-icon" href="/static/icon-192.png">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="CardioCheck">
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <header class="topbar">
+    <span class="brand">CardioCheck</span>
+    <button id="installBtn" class="install" hidden>Install app</button>
+  </header>
+
+  <main>
+    <section id="tab-assess" class="tab active" aria-labelledby="h-assess">
+      <div class="hero">
+        <h1 id="h-assess">Health assessment</h1>
+        <p>Enter ten measurements and see how a trained model classifies them.</p>
+      </div>
+      <form id="form" novalidate></form>
+      <div id="result" class="result" hidden></div>
+    </section>
+
+    <section id="tab-perf" class="tab" aria-labelledby="h-perf">
+      <h1 id="h-perf">Model performance</h1>
+      <div id="perf"><p class="muted">Loading metrics...</p></div>
+    </section>
+
+    <section id="tab-about" class="tab" aria-labelledby="h-about">
+      <h1 id="h-about">About</h1>
+      <h2>Background</h2>
+      <p>An educational project that takes a hospital dataset through the full machine learning workflow: data inspection, preprocessing, model comparison, evaluation and a working web application.</p>
+      <h2>Workflow</h2>
+      <p>Data, stratified split, preprocessing, five models compared, best model evaluated, exported and loaded by this app.</p>
+      <h2>Privacy</h2>
+      <p>Entries are sent only to this app's prediction endpoint and are not stored.</p>
+      <h2>Limitations</h2>
+      <p>The dataset is synthetic and the model performs at chance level, so no output should be treated as medical information. Real clinical use would need validated data, clinical review and regulatory approval.</p>
+    </section>
+  </main>
+
+  <p class="disclaimer">Educational project only. Not clinically validated and not a medical diagnosis. Do not use it to make health decisions.</p>
+
+  <nav class="bottomnav" aria-label="Main">
+    <button data-tab="assess" class="active">Assess</button>
+    <button data-tab="perf">Performance</button>
+    <button data-tab="about">About</button>
+  </nav>
+  <script src="/static/app.js"></script>
+</body>
+</html>
